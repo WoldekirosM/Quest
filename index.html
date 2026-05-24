@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts Database</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 300px;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #222;
+            color: white;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #222;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Contacts Database</h1>
+
+    <table>
+        <tr>
+            <th>Slot #</th>
+            <th>Name</th>
+        </tr>
+
+        <tr>
+            <td>0</td>
+            <td>Arnold</td>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Sly</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Dwayne</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Vin</td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>JCVD</td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>Steven</td>
+        </tr>
+    </table>
+
+    <button onclick="searchContact()">Search Contact</button>
+
+    <script>
+
+        // Array storing contact names
+        let contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+
+        function searchContact() {
+
+            let continueSearch = true;
+
+            while (continueSearch) {
+
+                let slot = prompt("Enter the Slot Number (0-5) for the contact:");
+
+                slot = Number(slot);
+
+                // Search using while loop
+                let index = 0;
+                let found = false;
+
+                while (index < contacts.length) {
+
+                    if (index === slot) {
+                        alert("You selected " + contacts[index] + ".");
+                        found = true;
+                    }
+
+                    index++;
+                }
+
+                if (!found) {
+                    alert("Contact not found. Please try again.");
+                }
+
+                continueSearch = confirm("Would you like to search for another contact?");
+            }
+
+            alert("Thank you for using the Contacts Database!");
+        }
+
+    </script>
+
+</body>
+</html>
